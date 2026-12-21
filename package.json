@@ -1,0 +1,25 @@
+{
+  "name": "inforu-qa-assignment",
+  "version": "1.0.0",
+  "description": "QA Automation Home Assignment using Playwright and TypeScript",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "postinstall": "playwright install chromium"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/idanperlmutter-qa/inforu-qa-assignment.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/idanperlmutter-qa/inforu-qa-assignment/issues"
+  },
+  "homepage": "https://github.com/idanperlmutter-qa/inforu-qa-assignment#readme",
+  "devDependencies": {
+    "@playwright/test": "^1.66.1"
+  }
+}
