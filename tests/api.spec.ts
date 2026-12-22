@@ -8,12 +8,10 @@ test('GET /posts/1 returns post 1 with the expected field types', async ({ reque
   expect(response.status()).toBe(200);
 
   const post = await response.json();
-  expect(post).toMatchObject({
-    id: expect.any(Number),
-    userId: expect.any(Number),
-    title: expect.any(String),
-    body: expect.any(String),
-  });
+  expect(typeof post.id).toBe('number');
+  expect(typeof post.userId).toBe('number');
+  expect(typeof post.title).toBe('string');
+  expect(typeof post.body).toBe('string');
   expect(post.id).toBe(1);
 });
 

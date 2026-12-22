@@ -17,15 +17,15 @@ test('Valid login displays the Products heading', async ({ page }) => {
   await expect(inventory.heading).toHaveText('Products');
 });
 
-for (const { title, username, expectedError } of loginFailures) {
-  test(title, async ({ page }) => {
+for (const loginCase of loginFailures) {
+  test(loginCase.title, async ({ page }) => {
     const login = new LoginPage(page);
 
     await login.goto();
-    await login.enterCredentials(username, password);
+    await login.enterCredentials(loginCase.username, password);
     await login.clickLogin();
 
     await expect(login.errorMessage).toBeVisible();
-    await expect(login.errorMessage).toHaveText(expectedError);
+    await expect(login.errorMessage).toHaveText(loginCase.expectedError);
   });
 }

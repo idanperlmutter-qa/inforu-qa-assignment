@@ -4,7 +4,7 @@
   "description": "QA Automation Home Assignment using Playwright and TypeScript",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "playwright test",
     "postinstall": "playwright install chromium"
   },
   "repository": {

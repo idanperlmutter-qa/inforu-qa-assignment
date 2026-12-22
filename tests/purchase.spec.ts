@@ -20,7 +20,10 @@ test('Purchase the two lowest-priced products', async ({ page }) => {
   await inventory.sortByPriceLowToHigh();
   const prices = await inventory.getProductPrices();
   expect(prices.length).toBeGreaterThanOrEqual(2);
-  expect(prices).toEqual([...prices].sort((a, b) => a - b));
+
+  const sortedPrices = prices.slice();
+  sortedPrices.sort((a, b) => a - b);
+  expect(prices).toEqual(sortedPrices);
 
   const names = await inventory.getProductNames();
   const selectedProducts = names.slice(0, 2);

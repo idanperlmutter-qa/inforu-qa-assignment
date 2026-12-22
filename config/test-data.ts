@@ -12,4 +12,4 @@ export const loginFailures = [
     username: '',
     expectedError: 'Epic sadface: Username is required',
   },
-] as const;
+];

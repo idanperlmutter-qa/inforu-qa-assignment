@@ -1,10 +1,12 @@
 import type { Locator, Page } from '@playwright/test';
 
 export class InventoryPage {
+  private readonly page: Page;
   readonly heading: Locator;
   readonly cartBadge: Locator;
 
-  constructor(private readonly page: Page) {
+  constructor(page: Page) {
+    this.page = page;
     this.heading = page.locator('[data-test="title"]');
     this.cartBadge = page.locator('[data-test="shopping-cart-badge"]');
   }
@@ -16,8 +18,18 @@ export class InventoryPage {
   }
 
   async getProductPrices(): Promise<number[]> {
-    const prices = await this.page.locator('[data-test="inventory-item-price"]').allInnerTexts();
-    return prices.map(price => Number(price.replace('$', '')));
+    const priceTexts = await this.page
+      .locator('[data-test="inventory-item-price"]')
+      .allInnerTexts();
+    const prices: number[] = [];
+
+    for (const priceText of priceTexts) {
+      const amount = priceText.replace('$', '');
+      const price = Number(amount);
+      prices.push(price);
+    }
+
+    return prices;
   }
 
   async getProductNames(): Promise<string[]> {

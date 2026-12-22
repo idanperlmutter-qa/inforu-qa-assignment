@@ -1,9 +1,11 @@
 import type { Locator, Page } from '@playwright/test';
 
 export class LoginPage {
+  private readonly page: Page;
   readonly errorMessage: Locator;
 
-  constructor(private readonly page: Page) {
+  constructor(page: Page) {
+    this.page = page;
     this.errorMessage = page.locator('[data-test="error"]');
   }
 

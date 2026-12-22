@@ -1,9 +1,11 @@
 import type { Locator, Page } from '@playwright/test';
 
 export class CartPage {
+  private readonly page: Page;
   readonly itemNames: Locator;
 
-  constructor(private readonly page: Page) {
+  constructor(page: Page) {
+    this.page = page;
     this.itemNames = page.locator('[data-test="inventory-item-name"]');
   }
 

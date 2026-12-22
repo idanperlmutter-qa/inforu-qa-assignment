@@ -1,9 +1,11 @@
 import type { Locator, Page } from '@playwright/test';
 
 export class CheckoutPage {
+  private readonly page: Page;
   readonly confirmationMessage: Locator;
 
-  constructor(private readonly page: Page) {
+  constructor(page: Page) {
+    this.page = page;
     this.confirmationMessage = page.locator('[data-test="complete-header"]');
   }
 
