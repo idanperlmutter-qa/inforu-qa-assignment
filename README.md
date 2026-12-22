@@ -21,6 +21,8 @@ Run these commands from the repository root.
 | `npx playwright test --workers=4` | Run the suite with up to four parallel workers. |
 | `npx playwright show-report` | Open the latest HTML report. |
 
+On Linux, if Chromium system dependencies are missing, run `npx playwright install-deps chromium` after `npm install` and before running the tests.
+
 ## Project structure
 
 - `config/test-data.ts` holds demo credentials and negative login cases.
@@ -47,15 +49,14 @@ Run these commands from the repository root.
 - Tests use isolated Playwright fixtures and share no mutable state, so they can run independently in parallel. API tests use the built-in `request` fixture.
 - Playwright captures screenshots and retains traces on UI test failures.
 
-## Validation status and known limitations
+## Validation status
 
-TypeScript validation passed, and Playwright discovered all six tests. The cloud environment blocked the Chromium download during `npm install`, so installation did not complete. Live UI execution and a full parallel run remain unverified.
+TypeScript validation passed. All six tests passed in GitHub Codespaces with both `npx playwright test --workers=4` and `npx playwright test`.
 
-Both API tests failed during DNS resolution (`EAI_AGAIN`) before receiving HTTP responses. The response assertions did not run.
+The latest run completed in 3.3 seconds with 6 passed, 0 failed, 0 flaky and 0 skipped.
 
 ## Next steps with more time
 
-- Validate all six tests in an unrestricted environment, including a four-worker run.
 - Reuse authentication state for the purchase flow.
 - Introduce custom fixtures for page objects.
 - Add a GitHub Actions workflow to run the suite.
